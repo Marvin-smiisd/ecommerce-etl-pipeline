@@ -1,0 +1,4 @@
+# Optional workaround for hosts with an exhausted Docker network address pool.
+services:
+  postgres:
+    network_mode: bridge

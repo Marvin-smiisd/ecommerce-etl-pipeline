@@ -1,0 +1,5 @@
+psycopg[binary]>=3.2,<4
+python-dotenv>=1,<2
+pydantic>=2,<3
+pytest>=8,<10
+streamlit>=1.40,<2

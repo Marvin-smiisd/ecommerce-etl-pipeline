@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-retail_etl}
+      POSTGRES_USER: ${POSTGRES_USER:-retail_etl}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_development_only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/01_schemas.sql:/docker-entrypoint-initdb.d/01_schemas.sql:ro
+      - ./sql/02_staging.sql:/docker-entrypoint-initdb.d/02_staging.sql:ro
+      - ./sql/03_audit.sql:/docker-entrypoint-initdb.d/03_audit.sql:ro
+      - ./sql/04_warehouse.sql:/docker-entrypoint-initdb.d/04_warehouse.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  postgres_data:
