@@ -61,7 +61,7 @@ The December 2026 sample contains 10 order lines, 20 units, $125 in fictional sa
 | 0:45–1:10 | Dashboard run history and quarantine chart | “The first two batches contain nine distinct rejected records. They produce eleven rule findings because one record can break multiple rules. The valid lines continue into the warehouse.” |
 | 1:10–1:40 | `sql/transforms/customer_close.sql`, `customer_insert.sql`, and `order_insert.sql` | “The fact grain is one order line. Customer changes create Type 2 versions; facts link to the version effective at order time. Product attributes use Type 1, while the fact retains the price at purchase.” |
 | 1:40–2:05 | Replay command and refreshed run table | “Replaying the latest batch creates a new run record but inserts zero new facts. The business key, comparisons and database constraints help enforce that behavior.” |
-| 2:05–2:25 | `tests/test_integration.py` and local pytest results if available | “I tested quarantine, temporal joins, replay and rollback against PostgreSQL. Nine tests passed locally. GitHub Actions is configured, but I haven't verified a hosted CI run.” |
+| 2:05–2:25 | `tests/test_integration.py` and the GitHub Actions run | “I tested quarantine, temporal joins, replay and rollback against PostgreSQL. Nine tests passed locally, and the first GitHub Actions run passed.” |
 | 2:25–2:40 | Dashboard or diagram | “The data is synthetic and this is a local demonstration. Later work could add a correction workflow, recovery for interrupted runs, and a secured hosted deployment.” |
 
 The dashboard currently shows aggregated quarantine findings, not individual raw payloads or customer history. Use the code and SQL results for those details; do not narrate a dashboard drill-down that does not exist. The detailed [technical walkthrough](PROJECT_WALKTHROUGH.md) explains where each record and decision is stored.
@@ -70,7 +70,7 @@ The dashboard currently shows aggregated quarantine findings, not individual raw
 
 Use a screen recorder already available to you, such as Windows Snipping Tool's screen recording feature where supported, or another recorder you trust. Select the dashboard or screen region, enable your microphone if the recorder supports it, and make a 10-second test recording first. Check that your voice is clear, the text is readable, and no private notifications or credentials appear. Record the sections above in one take or short clips, then trim pauses with your preferred editor. Export a common format such as MP4 if your recorder supports it and play the finished file through once.
 
-The video should use your own voice and accurately describe the work you can explain. Show the real local test output only if you rerun it successfully; do not present the GitHub Actions workflow as a completed hosted run. You can share the video with a repository link after deciding where to host it and reviewing its visibility settings. No video has been recorded or published by this project.
+The video should use your own voice and accurately describe the work you can explain. Show the real local test output only if you rerun it successfully; check the current GitHub Actions result before describing it. You can share the video with a repository link after deciding where to host it and reviewing its visibility settings. No video has been recorded or published by this project.
 
 ## Interview discussion
 

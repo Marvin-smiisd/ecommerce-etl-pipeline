@@ -1,4 +1,4 @@
-"""Local, read-only view of synthetic pipeline activity."""
+"""Local synthetic pipeline monitoring and batch controls."""
 import os
 import subprocess
 import sys

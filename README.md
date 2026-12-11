@@ -1,6 +1,6 @@
 # Multi-Source Retail Batch ETL & Data Quality Pipeline
 
-This local, production-inspired portfolio project ingests synthetic retail files, validates and quarantines invalid records, and models valid order lines for reporting. On December 10, 2026, the local PostgreSQL integration suite passed and the dashboard was inspected with synthetic pipeline data. GitHub Actions has not yet been run.
+This local, production-inspired portfolio project ingests synthetic retail files, validates and quarantines invalid records, and models valid order lines for reporting. The local PostgreSQL integration suite passed, the dashboard was inspected with synthetic pipeline data, and the first GitHub Actions run passed on commit `12d41cd`.
 
 **Stack:** Python · PostgreSQL 16 · SQL · Docker Compose · pytest · GitHub Actions (configured) · Streamlit
 
@@ -40,7 +40,7 @@ Copy-Item .env.example .env
 docker compose up -d
 python scripts/generate_data.py
 python -m src.run_pipeline --all
-streamlit run dashboard/app.py
+streamlit run dashboard/app.py --server.address 127.0.0.1
 ```
 
 Wait for PostgreSQL to be healthy before running the pipeline. The generator refuses to overwrite existing batch folders; omit the generation command if they already exist. A fresh database is required for the first `--all` run. On this machine, port 5432 is occupied; the local `.env` uses 55432. If Docker's default address pool is exhausted, use `docker compose -f docker-compose.yml -f docker-compose.local.yml up -d` to use Docker's existing bridge network; the default Compose command otherwise creates its own network.
@@ -75,15 +75,15 @@ The loader uses a session advisory lock to serialize cooperating pipeline execut
 
 ## Tests and CI
 
-Run `python -m pytest -q -rs` after installing requirements. Unit tests run without PostgreSQL; integration tests skip unless `TEST_DATABASE_URL` points to an explicitly designated PostgreSQL test server. The test account needs permission to create and drop databases and create `btree_gist`. Each integration test creates a uniquely named `retail_test_<uuid>` database, initializes it with the project DDL, and drops that database afterward. Use only a disposable test server, never production. On PowerShell, for a dedicated local service, set `$env:TEST_DATABASE_URL = 'postgresql://postgres:postgres@localhost:5432/postgres'` using that service's actual credentials, then run pytest. GitHub Actions configures a PostgreSQL 16 service and sets this variable automatically. CI is configured but has not yet run on GitHub.
+Run `python -m pytest -q -rs` after installing requirements. Unit tests run without PostgreSQL; integration tests skip unless `TEST_DATABASE_URL` points to an explicitly designated PostgreSQL test server. The test account needs permission to create and drop databases and create `btree_gist`. Each integration test creates a uniquely named `retail_test_<uuid>` database, initializes it with the project DDL, and drops that database afterward. Use only a disposable test server, never production. On PowerShell, for a dedicated local service, set `$env:TEST_DATABASE_URL = 'postgresql://postgres:postgres@localhost:5432/postgres'` using that service's actual credentials, then run pytest. GitHub Actions configures a PostgreSQL 16 service and sets this variable automatically.
 
-The tests exercise quarantine routing, valid fact loading, customer history and temporal joins, replay, changed deliveries, conflicting keys, and rollback. On December 10, 2026, all 9 tests passed locally against the Docker PostgreSQL 16 service. GitHub Actions has not yet run; local success is not a CI result.
+The tests exercise quarantine routing, valid fact loading, customer history and temporal joins, replay, changed deliveries, conflicting keys, and rollback. All 9 tests passed locally against Docker PostgreSQL 16. The [first GitHub Actions run](https://github.com/Marvin-smiisd/ecommerce-etl-pipeline/actions/runs/48728479589) passed for commit `12d41cd`; check Actions for the current commit's result.
 
 ## Dashboard and employer demonstration
 
 After installing requirements and initializing the database, run `streamlit run dashboard/app.py --server.address 127.0.0.1`. The local page shows recent runs, quarantine findings by rule and batch, and order-line sales. Its sidebar can generate synthetic input and invoke the local pipeline for the next batch or replay the latest. Dashboard queries request read-only transactions, but the controls execute database-writing commands. **This interface has no authentication and must remain local; do not expose it publicly.** A shared instance would need authentication, authorization, isolation, and separate database roles. Metrics come from database records; re-runs add audit findings, so quarantine charts count findings across runs rather than unique business records.
 
-The [employer demo guide](docs/EMPLOYER_DEMO.md) explains the workflow, includes a timed presentation script and recording instructions, and links to local dashboard screenshots. The [operator guide](docs/OPERATOR_GUIDE.md) walks through both command-line and click-based operation. The GitHub Actions workflow has not yet been verified; no video or hosted application has been created.
+The [employer demo guide](docs/EMPLOYER_DEMO.md) explains the workflow, includes a timed presentation script and recording instructions, and links to local dashboard screenshots. The [operator guide](docs/OPERATOR_GUIDE.md) walks through both command-line and click-based operation. No video or hosted application has been created.
 
 ![Dashboard overview with synthetic data](docs/screenshots/dashboard-overview.jpg)
 

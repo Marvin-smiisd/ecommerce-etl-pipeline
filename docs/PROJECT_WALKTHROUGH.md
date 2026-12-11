@@ -1,6 +1,6 @@
 # Project walkthrough and interview guide
 
-This guide follows the implementation from files to dashboard. All inputs are synthetic. On December 10, 2026, all nine tests passed locally against PostgreSQL 16, the five batches were loaded, and the dashboard was visually inspected. The GitHub Actions workflow has not yet run.
+This guide follows the implementation from files to dashboard. All inputs are synthetic. All nine tests passed locally against PostgreSQL 16, the five batches were loaded, and the dashboard was visually inspected. The first GitHub Actions run passed for commit `12d41cd`.
 
 ## 1. The problem and the shape of the solution
 
@@ -14,7 +14,7 @@ flowchart LR
     S --> V[Validation]
     V -->|invalid| Q[Quarantine findings]
     V -->|valid| W[Customer and product dimensions + order-line facts]
-    W --> D[Read-only dashboard]
+    W --> D[Local monitoring and controls]
     Q --> D
     S --> D
     T[pytest + GitHub Actions] -. verify .-> P
@@ -80,7 +80,7 @@ For a more detailed, timed recording plan, use [the employer demo guide](EMPLOYE
 2. Show the generated source files and `BADTIME` alongside a valid order. Explain the manifest and raw staging.
 3. Show the already-loaded batches in the dashboard and a quarantine reason, then explain why one record may have multiple findings.
 4. Show `dim_customers` history and an order joined to its effective version. Explain the observed-date assumption and the Type 1 product trade-off.
-5. Replay the latest batch and show a new run with zero new facts. Point to the passing local integration test; the GitHub Actions workflow has not yet run.
+5. Replay the latest batch and show a new run with zero new facts. Point to the passing local integration test and the current GitHub Actions result.
 6. Close with limitations: synthetic data, local environment, no automated recovery or late-correction workflow, and no production deployment.
 
 Share a repository link with this guide, README, captured screenshots and a link to your recording. The screenshots have been captured from the local synthetic-data run; no video, repository publication, or deployment has been created yet. In a live interview the same local dashboard, SQL files and tests can support a deeper discussion.
